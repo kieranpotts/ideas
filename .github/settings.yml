@@ -18,10 +18,10 @@ repository:
 
   # The name of the repository. ⚠️ Changing this will rename the repository,
   # and thereby change its URL.
-  name: template
+  name: ideas
 
   # A short description of the repository that will show up in the GitHub UI.
-  description: A template for new code repositories.
+  description: A template for devising product ideas and preparing requirements documents.
 
   # A URL with more information about the project.
   homepage: ''
@@ -45,7 +45,7 @@ repository:
   has_downloads: false
 
   # The default branch.
-  default_branch: latest/dev
+  default_branch: latest/main
 
   # Allow PRs to be squash-merged.
   allow_squash_merge: true
@@ -54,13 +54,13 @@ repository:
   allow_merge_commit: false
 
   # Allow PRs to be resolved using the rebase strategy.
-  allow_rebase_merge: true
+  allow_rebase_merge: false
 
   # Automatically delete source branches when a PR is merged?
   delete_branch_on_merge: true
 
   # Enable automated security fixes?
-  enable_automated_security_fixes: true
+  enable_automated_security_fixes: false
 
   # Enable vulnerability alerts?
   # Required to be true in order to configure automated security fixes.
@@ -94,7 +94,7 @@ repository:
 
 # Configure branch and classic protection rules.
 branches:
-  - name: latest/dev
+  - name: latest/main
     protection: null
 
 # GitHub's newer branch/tag/push protection rules.
@@ -104,8 +104,7 @@ rulesets:
     enforcement: active
     conditions:
       ref_name:
-        include:
-          - '~DEFAULT_BRANCH'
+        include: ['~DEFAULT_BRANCH']
         exclude: []
     rules:
       - type: deletion

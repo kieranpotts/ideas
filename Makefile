@@ -1,40 +1,13 @@
 #
-# Task runner for this project's development lifecycle. Each target wraps a
-# same-named script in `run/`.
-#
-# See: docs > development > tools.
+# Task runner for this project's development lifecycle.
 #
 
-.PHONY: install build test format lint version clean help
+.PHONY: format help
 
 help:
 	@echo "Available targets:"
-	@echo "  install  - Install project dependencies"
-	@echo "  build    - Build production-grade artifacts"
-	@echo "  test     - Run the automated test suite"
-	@echo "  format   - Format the source files"
-	@echo "  lint     - Run the linter"
-	@echo "  version  - Tag a release point"
-	@echo "  clean    - Remove build output and caches"
-	@echo "  help     - Show this help message"
-
-install:
-	./run/install
-
-build:
-	./run/build
-
-test:
-	./run/test
+	@echo "  format  - Format the Markdown files"
+	@echo "  help    - Show this help message"
 
 format:
 	./run/format
-
-lint:
-	./run/lint
-
-version:
-	./run/version
-
-clean:
-	./run/clean

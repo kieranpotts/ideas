@@ -1,10 +1,29 @@
-title: "[Type a brief description] "
+#
+# GitHub Discussions - form configuration.
+# https://docs.github.com/en/discussions/managing-discussions-for-your-community/creating-discussion-category-forms
+#
+
+title: "[Type a brief description]"
 labels: []
 body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong or missing today, and who does it affect?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What could we do about it? A rough outline is enough.
+    validations:
+      required: false
   - type: input
     id: pr
     attributes:
       label: PR
-      description: Link to the pull request, if applicable.
+      description: Link to the pull request, if the idea is written up as a PRD.
     validations:
       required: false

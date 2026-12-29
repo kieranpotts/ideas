@@ -1,0 +1,27 @@
+[
+  {
+    "name": "MAINTENANCE",
+    "description": "A routine housekeeping chore in this repository only.",
+    "color": "AA6600"
+  },
+  {
+    "name": "#proposed",
+    "description": "An open PRD, proposed and awaiting a decision.",
+    "color": "FFFFFF"
+  },
+  {
+    "name": "#accepted",
+    "description": "A PRD that was accepted as worth specifying.",
+    "color": "FFFFFF"
+  },
+  {
+    "name": "#rejected",
+    "description": "A PRD that will not be taken forward.",
+    "color": "FFFFFF"
+  },
+  {
+    "name": "#superseded",
+    "description": "A previously accepted PRD that has been replaced by a later one.",
+    "color": "FFFFFF"
+  }
+]

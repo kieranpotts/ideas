@@ -1,17 +1,14 @@
 #!/usr/bin/env bash
 
 #
-# Formats the source files, in place.
+# Formats the Markdown files, in place.
 #
 # Usage:
 #   run/format [<file>...]
 #
-# With no arguments, format every file that Git tracks. File paths are relative
-# to the project root. This formats Markdown only, via the `rumdl-fmt` pre-commit
-# hook. The rules are in `.rumdl.toml`.
-#
-# To format other languages too, add the commands for this project's toolchain,
-# e.g. `prettier --write .`, `ruff format`, or `gofmt -w .`.
+# With no arguments, format every Markdown file that Git tracks. File paths are
+# relative to the project root. This runs the `rumdl-fmt` pre-commit hook. The
+# rules are in `.rumdl.toml`.
 #
 
 # Exit immediately on error (-e), treat unset variables as errors (-u), and

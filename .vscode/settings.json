@@ -10,7 +10,7 @@
   ],
 
   /* By default, wrap long lines at the viewport or 120 characters,
-  whichever is narrowest. */
+  whichever is narrower. */
   "editor.wordWrap": "bounded",
   "editor.wordWrapColumn": 120,
 
@@ -18,10 +18,6 @@
     /* Wrap documentation files at the viewport width. Hard-wrapping
     should be applied at 80 characters, except for tables and long URLs. */
     "editor.wordWrap": "on",
-
-    /* OR: Wrap documentation files at the viewport width or 160. */
-    // "editor.wordWrap": "bounded",
-    // "editor.wordWrapColumn": 160,
 
     /* Enable auto-formatting for Asciidoc files. */
     "editor.formatOnPaste": true,
@@ -39,10 +35,6 @@
     should be applied at 80 characters, except for tables and long URLs. */
     "editor.wordWrap": "on",
 
-    /* OR: Wrap documentation files at the viewport width or 160. */
-    // "editor.wordWrap": "bounded",
-    // "editor.wordWrapColumn": 160,
-
     /* Enable auto-formatting for Markdown files. */
     "editor.formatOnPaste": true,
     "editor.formatOnSave": true,
@@ -54,27 +46,9 @@
     },
   },
 
-  "[python]": {
-    /* Python files should wrap at 88 characters. */
-    "editor.rulers": [
-      88
-    ],
-    "editor.wordWrap": "bounded",
-    "editor.wordWrapColumn": 88,
-
-    /* Enable auto-formatting for Python files. */
-    "editor.formatOnPaste": true,
-    "editor.formatOnSave": true,
-    "editor.formatOnType": true,
-  },
-
   "[skill]": {
     /* Matches Markdown settings. */
     "editor.wordWrap": "on",
-
-    /* OR: */
-    // "editor.wordWrap": "bounded",
-    // "editor.wordWrapColumn": 160,
 
     "editor.formatOnPaste": true,
     "editor.formatOnSave": true,

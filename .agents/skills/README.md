@@ -1,91 +1,70 @@
-# Skills
+# Agent skills
 
-The following skills are available to support the maintenance of this
-repository.
+The following skills are available to support the management of product ideas,
+and their product requirements documents (PRDs), via AI agents.
 
-Every skill MUST be listed here, with a link to its `SKILL.md` and a summary of
-the situation in which an agent should reach for it. A skill that lives outside
-this directory — elsewhere in the repository, or in another repository
-altogether — SHOULD still be listed, so that this file is a complete index.
+- **[draft-idea](./draft-idea/):** \
+  Scaffolds a new PRD, ready to be written up.
+  Cuts a `latest/idea/<slug>` branch from `latest/main`, prepares a fresh PRD
+  from the template, opens a pull request in a draft state, and links it to the
+  idea's discussion thread, opening one if there isn't one already.
+  Sets the status to `DRAFT`.
 
-The entries below are illustrative. Replace them with the skills this project
-actually provides.
+- **[propose-idea](./propose-idea/):** \
+  Handles the `DRAFT` → `PROPOSED` transition.
+  Checks the PRD is complete and takes the pull request out of draft, ready
+  for stakeholder review.
 
-- **[release/SKILL.md](./release/SKILL.md)** \
-  Checklist for cutting a release.
+- **[accept-idea](./accept-idea/):** \
+  Handles the `PROPOSED` → `ACCEPTED` transition.
+  Checks the PRD is ready to accept, records the decision, and merges the PRD
+  into the `latest/main` trunk.
 
-- **[migration/SKILL.md](./migration/SKILL.md)** \
-  Guidance for writing database migrations.
+- **[reject-idea](./reject-idea/):** \
+  Handles the `PROPOSED` → `REJECTED` transition.
+  Rejects a proposed PRD and merges its document as a permanent record of
+  the decision.
 
-- **[code-review/SKILL.md](../../tools/skills/code-review/SKILL.md)** \
-  Generic code review checklist, shared by every package in this mono-repo.
+- **[supersede-idea](./supersede-idea/):** \
+  Handles the `ACCEPTED` → `SUPERSEDED` transition.
+  Retires an accepted PRD once a later, accepted PRD has replaced it.
 
-- **<https://example.com/standards/api-design/blob/main/SKILL.md>** \
-  API design conventions, maintained outside this repository.
+## Workflow
+
+```mermaid
+flowchart LR
+  draft["🤖🧑<br/><b>draft-idea</b>"]:::interactive
+  write["🧑<br/>write PRD"]:::anthropic
+  propose["🤖🧑<br/><b>propose-idea</b>"]:::interactive
+  accept["🤖🧑<br/><b>accept-idea</b>"]:::interactive
+  reject["🤖🧑<br/><b>reject-idea</b>"]:::interactive
+  supersede["🤖🧑<br/><b>supersede-idea</b>"]:::interactive
+
+  draft ==> write
+  write ==> propose
+  propose ==> accept
+  propose ==> reject
+  accept -.-> supersede
+
+  classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
+```
+
+The skills in this project are focused on the mechanics of managing the
+lifecycle of PRDs. For help with the content, instruct agents to use these
+skills from my global skills collection:
+
+- [**discover**](https://github.com/kieranpotts/skills/tree/latest/dev/skills/discover)
+  interviews you about an idea and writes the PRD. Run it on the branch that
+  `draft-idea` creates.
+
+- [**specify**](https://github.com/kieranpotts/skills/tree/latest/dev/skills/specify)
+  turns an accepted PRD into a software requirements specification.
 
 ## Compatibility
 
 These skills are compatible with the [Agent Skills](https://agentskills.io/)
 convention. Most agent harnesses support this convention natively, but
 workarounds may be required for harnesses that do not.
-
-### Claude Code
-
-Claude Code does not scan `.agents/`. It discovers skills only in:
-
-- `~/.claude/skills/<name>/SKILL.md` (personal, all projects).
-- `.claude/skills/<name>/SKILL.md` (project — the working directory and every
-  parent directory up to the repository root).
-- `<plugin>/skills/<name>/SKILL.md` (plugin).
-- `.claude/skills/` inside any directory passed via `--add-dir` or `/add-dir`.
-
-Note that the `permissions.additionalDirectories` setting in `settings.json`
-grants file access only — unlike `--add-dir`, it does not load skills.
-
-Referencing this directory from `AGENTS.md` is not sufficient. That injects
-prose into the context window, telling the agent the directory exists, but it
-does not register the skills: they cannot be invoked as `/<name>`, they do not
-appear in autocomplete, they are not loaded automatically when relevant, and
-their bodies are not loaded on demand.
-
-The workaround is to commit a symlink from the location Claude Code does read
-to the canonical directory. Claude Code follows symlinks when discovering
-skills, and loads a skill only once if the same target is reachable from more
-than one location. From the repository root:
-
-```sh
-ln -s ../.agents/skills .claude/skills
-```
-
-Verify the link resolves, and that Claude Code can see the skills:
-
-```sh
-ls .claude/skills/
-```
-
-Restart Claude Code afterwards if a session is already open. Claude Code
-watches skill directories for changes and picks up edits to a `SKILL.md`
-without a restart, but it can only watch a top-level skills directory that
-existed when the session started.
-
-Two caveats:
-
-1.  Only the `<skill-name>` entries within a skills directory are documented as
-    supporting symlinks. Linking the whole `.claude/skills` directory, as above,
-    is undocumented. If a future release stops following it, link each skill
-    individually instead — this is equivalent, but requires a new link whenever
-    a skill is added:
-
-     ```sh
-     mkdir -p .claude/skills
-     for skill in .agents/skills/*/; do
-       ln -sfn "../../$skill" ".claude/skills/$(basename "$skill")"
-     done
-     ```
-
-2.  Git records symlinks as mode `120000` blobs, but a Windows client checks
-     them out as plain text files containing the link target unless
-     `core.symlinks` is enabled _and_ the user has Developer Mode enabled or is
-     running an elevated shell. Contributors working on Windows without those
-     prerequisites MUST either satisfy them or replace `.claude/skills` with a
-     copy of `.agents/skills`, kept in sync manually.

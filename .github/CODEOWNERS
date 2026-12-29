@@ -12,8 +12,6 @@
 # Default owner for everything in the repository.
 *                       @kieranpotts
 
-# ==== Examples of narrower ownership. Delete or replace these: ====
-
 # `settings.yml` is propagated to this repository's _actual_ GitHub configuration
 # by the `apply-gh-settings-as-code` workflow, using an admin-scoped token. The
 # effect is to promote to admin any user who can push the `settings.yml` file to
@@ -22,12 +20,3 @@
 # to approve all changes to this file, and thus approve all changes to the
 # repository settings.
 /.github/settings.yml   @kieranpotts
-
-# Build and delivery pipelines.
-#/.github/workflows/    @kieranpotts
-
-# Infrastructure as code.
-#/infra/                @kieranpotts
-
-# Documentation.
-#/docs/                 @kieranpotts

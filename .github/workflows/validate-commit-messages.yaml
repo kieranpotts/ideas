@@ -1,5 +1,5 @@
 #
-# Validate commit message formats.
+# Validate message format of newly-pushed commits.
 #
 
 name: Validate Commit Messages
@@ -9,27 +9,17 @@ on:
     branches:
       - "**"
 
-permissions:
-  contents: read
-
-# Only the newest run per branch is useful. Cancel any run that a
-# subsequent push has superseded.
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   validate-commit-messages:
     name: Validate commit messages on all branches
     runs-on: ubuntu-latest
-    timeout-minutes: 5
 
     steps:
 
       # Checkout the repository and fetch its full log history.
       # https://github.com/actions/checkout?tab=readme-ov-file#fetch-all-history-for-all-tags-and-branches
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
