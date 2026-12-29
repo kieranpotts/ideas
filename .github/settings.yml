@@ -21,7 +21,7 @@ repository:
   name: ideas
 
   # A short description of the repository that will show up in the GitHub UI.
-  description: A template for devising product ideas and preparing requirements documents.
+  description: A template for devising product ideas and preparing product requirements documents.
 
   # A URL with more information about the project.
   homepage: ''
