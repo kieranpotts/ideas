@@ -1,0 +1,37 @@
+#
+# Pre-commit hooks configuration.
+#
+# See https://pre-commit.com for more information.
+#
+# Install the framework:
+#   pipx install pre-commit
+#
+# Install the git hook scripts:
+#   pre-commit install
+#
+# Run against all files (useful after adding new hooks):
+#   pre-commit run --all-files
+#
+
+default_install_hook_types: [pre-commit, commit-msg]
+
+repos:
+  - repo: https://github.com/kieranpotts/pre-commit-hooks
+    rev: v0.7.0
+    hooks:
+      - id: validate-commit-message
+
+  # Block direct commits to the trunks that only move by fast-forward.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: no-commit-to-branch
+        args: [--pattern, '^(.+/)?(test|ready|release)$']
+        stages: [pre-commit]
+
+  # Format Markdown files in place. The rules are in `.rumdl.toml`.
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: v0.4.4
+    hooks:
+      - id: rumdl-fmt
+        stages: [pre-commit]
